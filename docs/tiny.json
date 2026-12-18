@@ -1,0 +1,63 @@
+{
+  "syntheticSpeech": [
+    {
+      "fixture": "english",
+      "language": "en",
+      "text": "The Equipment Serial number is A102.",
+      "seconds": 1.725,
+      "correct": true
+    },
+    {
+      "fixture": "telugu",
+      "language": "te",
+      "text": "合Se 唔",
+      "seconds": 4.622,
+      "correct": false
+    },
+    {
+      "fixture": "hindi",
+      "language": "hi",
+      "text": "6.  4.",
+      "seconds": 1.045,
+      "correct": false
+    },
+    {
+      "fixture": "te_mix",
+      "language": "te",
+      "text": "ポッド ピッタ ルシアリオン バンバ エイ 1 リアロ 2",
+      "seconds": 4.52,
+      "correct": false
+    },
+    {
+      "fixture": "hi_mix",
+      "language": "hi",
+      "text": "Poto RDR serial number at 1 0 2",
+      "seconds": 1.98,
+      "correct": false
+    },
+    {
+      "fixture": "noise",
+      "language": "en",
+      "text": "The equipment serial number is A102.",
+      "seconds": 0.483,
+      "correct": true
+    }
+  ],
+  "counts_TP_FP_FN": {
+    "manual completeness proxy": [
+      0,
+      0,
+      3
+    ],
+    "last value proxy": [
+      0,
+      0,
+      3
+    ],
+    "FieldSathi": [
+      3,
+      0,
+      0
+    ]
+  }
+}

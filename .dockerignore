@@ -1,0 +1,9 @@
+**
+!backend/
+!backend/**
+!alembic.ini
+!taskpacks/
+!taskpacks/**
+**/__pycache__
+**/.env*
+**/.ruff_cache

@@ -1,0 +1,89 @@
+{
+  "code": "solar",
+  "version": 1,
+  "title": "Solar Site Evidence Collection Survey",
+  "description": "Synthetic demonstration only • not issued or approved by EY. Document observed equipment, never certify an installation.",
+  "sources": [
+    "Synergyy synthetic work order"
+  ],
+  "steps": [
+    {
+      "id": "site",
+      "label": "Site identifier",
+      "kind": "text",
+      "rule": "id",
+      "group": "",
+      "required": true,
+      "confirm": false,
+      "ask": "Check site identifier and supply a fresh record."
+    },
+    {
+      "id": "equipment",
+      "label": "Equipment serial • typed or spoken",
+      "kind": "note",
+      "rule": "serial",
+      "group": "serial",
+      "required": true,
+      "confirm": true,
+      "ask": "Check equipment serial • typed or spoken and supply a fresh record."
+    },
+    {
+      "id": "plate",
+      "label": "Nameplate • fill the frame with the serial",
+      "kind": "image",
+      "rule": "serial",
+      "group": "serial",
+      "required": true,
+      "confirm": true,
+      "ask": "Check nameplate • fill the frame with the serial and supply a fresh record."
+    },
+    {
+      "id": "document",
+      "label": "Work order with serial",
+      "kind": "document",
+      "rule": "serial",
+      "group": "serial",
+      "required": true,
+      "confirm": true,
+      "ask": "Check work order with serial and supply a fresh record."
+    },
+    {
+      "id": "overview",
+      "label": "Site overview • clear and well lit",
+      "kind": "image",
+      "rule": "photo",
+      "group": "",
+      "required": true,
+      "confirm": false,
+      "ask": "Check site overview • clear and well lit and supply a fresh record."
+    },
+    {
+      "id": "count",
+      "label": "Panel count • e.g. 6 panels",
+      "kind": "text",
+      "rule": "count",
+      "group": "",
+      "required": true,
+      "confirm": false,
+      "ask": "Check panel count • e.g. 6 panels and supply a fresh record."
+    },
+    {
+      "id": "remarks",
+      "label": "Visit notes or question for supervisor",
+      "kind": "note",
+      "rule": "free",
+      "group": "",
+      "required": false,
+      "confirm": false,
+      "ask": "Check visit notes or question for supervisor and supply a fresh record."
+    }
+  ],
+  "calculation": {
+    "field": "count",
+    "factor": 2,
+    "unit": "inventory labels (synthetic, two per panel)"
+  },
+  "on_conflict": "retake",
+  "escalate": "Refer professional judgments to the supervisor",
+  "report": "evidence-v1"
+}

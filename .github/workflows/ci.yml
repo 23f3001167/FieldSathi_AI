@@ -1,0 +1,21 @@
+name: FieldSathi checks
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - run: pip install -r backend/requirements.txt
+      - run: ruff check backend && python -m pytest backend/tests
+      - run: cd frontend && npm ci && npm run lint && npm run check && npm run build
+      - run: mkdir -p var/models/tiny && for f in config.json tokenizer.json vocabulary.txt model.bin; do curl -fsSL "https://huggingface.co/Systran/faster-whisper-tiny/resolve/main/$f" -o "var/models/tiny/$f"; done
+      - run: cd frontend && npx playwright install --with-deps chromium && npm test
+      - run: |
+          export APP_SECRET=$(openssl rand -hex 32)
+          export POSTGRES_PASSWORD=$(openssl rand -hex 24)
+          touch .env
+          docker compose config --quiet && docker compose build

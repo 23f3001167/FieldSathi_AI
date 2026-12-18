@@ -1,0 +1,63 @@
+{
+  "syntheticSpeech": [
+    {
+      "fixture": "english",
+      "language": "en",
+      "text": "The equipment serial number is a 102.",
+      "seconds": 3.592,
+      "correct": true
+    },
+    {
+      "fixture": "telugu",
+      "language": "te",
+      "text": "",
+      "seconds": 34.163,
+      "correct": false
+    },
+    {
+      "fixture": "hindi",
+      "language": "hi",
+      "text": "अब अग्शुन्यबो।",
+      "seconds": 2.176,
+      "correct": false
+    },
+    {
+      "fixture": "te_mix",
+      "language": "te",
+      "text": "మిలుతోక్లిన్లుగార్నినినానో కకెలావికొర్లులియాకినికూకుుగాలాన్లికానాలుకడకూచుతుతోలిలాదివామునుతుతుచిావిక్కోలులుటిలుల�",
+      "seconds": 33.571,
+      "correct": false
+    },
+    {
+      "fixture": "hi_mix",
+      "language": "hi",
+      "text": "पुर्टली आशीरिल बंबर वाँ थीरो तुु।",
+      "seconds": 3.46,
+      "correct": false
+    },
+    {
+      "fixture": "noise",
+      "language": "en",
+      "text": "The equipment serial number is A102.",
+      "seconds": 2.303,
+      "correct": true
+    }
+  ],
+  "counts_TP_FP_FN": {
+    "manual completeness proxy": [
+      0,
+      0,
+      3
+    ],
+    "last value proxy": [
+      0,
+      0,
+      3
+    ],
+    "FieldSathi": [
+      3,
+      0,
+      0
+    ]
+  }
+}

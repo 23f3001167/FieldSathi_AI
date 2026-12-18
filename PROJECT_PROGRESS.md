@@ -1,0 +1,13 @@
+# FieldSathi AI • 18 December 2026
+In Progress — local Git, CPU runtime and dependencies.
+Planned — tenant-scoped accounts, rotating sessions, immutable pack snapshots, tasks and event ledger. Versioned FastAPI JSON, multipart evidence and PDF endpoints. PostgreSQL production profile, SQLite standalone.
+Planned — LangGraph routes media → local extraction → linked candidates → rules → conflict/confirmation → review. Persist every transition. Risk: OCR and mixed speech vary, never infer missing facts.
+Planned — Next worker queue, offline capture, review console, administration and scenario tools.
+Planned — exercise synthetic solar survey from login through contradiction, retake, confirmation, review and report. Check tenant and role denial, duplicate sync, migration, builds and browser automation. Document gaps.
+No organizer task files found beyond the three briefs. Demo only.
+Implemented - validated pack schema and typed LangGraph reducer with conflict holds and immutable candidate links.
+Tested - SQLite migration, CPU OCR on two synthetic labels, English synthetic audio after PyAV downgrade. Implemented - auth, assignment, capture, evidence review, reports and analytics pending integrated tests.
+Tested - 9 native tests including RBAC, cross-org denial, review and PDF. Implemented - interface, queue and simulation. In Progress - browser integration.
+Tested - production build, ESLint, TypeScript, Compose validation and three-role Playwright scenario with offline queue. Docker runtime deferred by request. Tiny failed four Indic synthetic audio fixtures.
+Tested - Alembic upgrade and schema check on isolated PostgreSQL 18. 19 tests passed, database stopped. Offline reload passed.
+Tested - native suite, generated report, PostgreSQL and independent browser run. Implemented - 18-chapter guide, synthetic demo and evaluation protocol. Blocked - Docker runtime until user starts Desktop; official survey until supplied. In Progress - native speaker evaluation and improved Indic ASR. Planned - production controls, shared queue and external object storage only when needed.

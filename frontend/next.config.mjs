@@ -1,0 +1,1 @@
+export default {devIndicators:false,output:"standalone",experimental:{cpus:1},async rewrites(){return [{source:"/api/v1/:path*",destination:(process.env.API_INTERNAL||"http://127.0.0.1:8110")+"/api/v1/:path*"}]}}

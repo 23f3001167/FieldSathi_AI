@@ -1,0 +1,186 @@
+{
+  "$defs": {
+    "Calc": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "factor": {
+          "exclusiveMinimum": 0,
+          "maximum": 100000,
+          "title": "Factor",
+          "type": "number"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "factor",
+        "unit"
+      ],
+      "title": "Calc",
+      "type": "object"
+    },
+    "Step": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]{0,39}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 130,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "text",
+            "note",
+            "image",
+            "document"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "rule": {
+          "enum": [
+            "serial",
+            "id",
+            "photo",
+            "count",
+            "free",
+            "choice",
+            "number"
+          ],
+          "title": "Rule",
+          "type": "string"
+        },
+        "choices": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Choices",
+          "type": "array"
+        },
+        "unit": {
+          "default": "",
+          "title": "Unit",
+          "type": "string"
+        },
+        "group": {
+          "default": "",
+          "title": "Group",
+          "type": "string"
+        },
+        "required": {
+          "default": true,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "confirm": {
+          "default": false,
+          "title": "Confirm",
+          "type": "boolean"
+        },
+        "ask": {
+          "title": "Ask",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "kind",
+        "rule",
+        "ask"
+      ],
+      "title": "Step",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "code": {
+      "pattern": "^[a-z0-9_-]{1,48}$",
+      "title": "Code",
+      "type": "string"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "description": {
+      "title": "Description",
+      "type": "string"
+    },
+    "sources": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Sources",
+      "type": "array"
+    },
+    "steps": {
+      "items": {
+        "$ref": "#/$defs/Step"
+      },
+      "maxItems": 60,
+      "minItems": 1,
+      "title": "Steps",
+      "type": "array"
+    },
+    "calculation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Calc"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "on_conflict": {
+      "const": "retake",
+      "title": "On Conflict",
+      "type": "string"
+    },
+    "escalate": {
+      "title": "Escalate",
+      "type": "string"
+    },
+    "report": {
+      "const": "evidence-v1",
+      "title": "Report",
+      "type": "string"
+    }
+  },
+  "required": [
+    "code",
+    "version",
+    "title",
+    "description",
+    "sources",
+    "steps",
+    "on_conflict",
+    "escalate",
+    "report"
+  ],
+  "title": "Spec",
+  "type": "object"
+}

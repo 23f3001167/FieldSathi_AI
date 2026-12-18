@@ -1,0 +1,50 @@
+x-api: &api
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+  environment:
+    APP_SECRET: ${APP_SECRET:?Run setup}
+    DATABASE_URL: postgresql+psycopg://field:${POSTGRES_PASSWORD:?Run setup}@postgres/field
+    MODEL: ${MODEL:-tiny}
+    LOCAL_HOURLY_INR: ${LOCAL_HOURLY_INR:-0}
+  volumes:
+    - originals:/srv/var
+    - ./var/models:/srv/var/models:ro
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: field
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run setup}
+      POSTGRES_DB: field
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD","pg_isready","-U","field"]
+      interval: 5s
+      retries: 20
+  migrate:
+    <<: *api
+    depends_on:
+      postgres: {condition: service_healthy}
+    command: ["sh","-ec","alembic upgrade head && if [ \"$$DEMO\" = true ]; then python -m backend.app.seed; fi"]
+    env_file: .env
+  backend:
+    <<: *api
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    ports: ["127.0.0.1:8110:8110"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8110/api/v1/health')"]
+      interval: 10s
+      retries: 15
+  frontend:
+    build: ./frontend
+    depends_on:
+      backend: {condition: service_healthy}
+    ports: ["127.0.0.1:3000:3000"]
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1))"]
+      interval: 15s
+volumes:
+  pg:
+  originals:

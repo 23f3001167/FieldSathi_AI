@@ -1,0 +1,4 @@
+[tool.ruff]
+exclude=["alembic"]
+[tool.ruff.lint]
+ignore=["E402","B008","BLE001","RUF012"]
