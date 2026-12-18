@@ -11,3 +11,5 @@ Tested - 9 native tests including RBAC, cross-org denial, review and PDF. Implem
 Tested - production build, ESLint, TypeScript, Compose validation and three-role Playwright scenario with offline queue. Docker runtime deferred by request. Tiny failed four Indic synthetic audio fixtures.
 Tested - Alembic upgrade and schema check on isolated PostgreSQL 18. 19 tests passed, database stopped. Offline reload passed.
 Tested - native suite, generated report, PostgreSQL and independent browser run. Implemented - 18-chapter guide, synthetic demo and evaluation protocol. Blocked - Docker runtime until user starts Desktop; official survey until supplied. In Progress - native speaker evaluation and improved Indic ASR. Planned - production controls, shared queue and external object storage only when needed.
+In Progress - Docker Desktop enabled by owner. Building ey-project:backend and ey-project:frontend, isolated synthetic run first.
+Tested - Docker builds, PostgreSQL migration, 19 container tests, QA browser flow, volume persistence and healthy ey-project demo with fresh assignment. Docker blocker cleared.

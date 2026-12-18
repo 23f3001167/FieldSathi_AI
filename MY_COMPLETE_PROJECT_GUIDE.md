@@ -268,7 +268,7 @@ docker compose stop
 docker compose down
 ```
 
-Do not remove volumes to fix a login problem. Check which database you opened. A successful migration container should be exited with code 0. A failing backend health check calls for database and API logs before frontend debugging. Never paste resolved environment values into chat. Docker execution is deferred until the owner starts Desktop. There is no validated GPU profile. On a future compatible NVIDIA native host only, configure the speech runtime using DEVICE=cuda and COMPUTE=float16 after installing compatible CUDA libraries. Intel Arc is not a CUDA device.
+Do not remove volumes to fix a login problem. Check which database you opened. A successful migration container should be exited with code 0. A failing backend health check calls for database and API logs before frontend debugging. Never paste resolved environment values into chat. Local Compose project ey-project uses ey-project:backend and ey-project:frontend. The migration shares the backend image. Docker operation and volume persistence were verified. Stop Compose before running native tests because the API ports coincide. There is no validated GPU profile. On a future compatible NVIDIA native host only, configure the speech runtime using DEVICE=cuda and COMPUTE=float16 after installing compatible CUDA libraries. Intel Arc is not a CUDA device.
 
 ## 13. Running on Windows
 
@@ -549,7 +549,7 @@ Profile time spent in speech, OCR and replay. Isolate model workers and move fil
 
 **46. What does Docker prove today?**
 
-Compose configuration parses. Actual image builds, container health and volume persistence remain unverified.
+Both images built. Three long-lived services passed their health checks. After recreating the isolated stack, the accepted record and seven original files remained accessible. This establishes local persistence, not disaster recovery.
 
 **47. What can a model outage do?**
 

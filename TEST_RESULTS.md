@@ -10,7 +10,7 @@ Core Ultra 7 155H, Intel Arc, approximately 15.5 GiB usable RAM. CPU only. Pytho
 |Browser|1 Chromium end-to-end test passed in 12.0 seconds. Browser and backend processes ended. Uses a real local WAV upload rather than a physical microphone.|
 |API|Health, /docs and /openapi.json each returned HTTP 200 via TestClient.|
 |Dossier|Synthetic accepted record opened as three PDF pages. Extracted bounding boxes passed the width check. JSON preserves source IDs, earlier values, timestamps and reviewer actions.|
-|Containers|Docker 29.10.1 and Compose 5.8.1 detected. Compose config validated and Python pins resolved for Linux x86-64. No Docker images built or started, by request. Hosted CI not executed.|
+|Containers|Docker 29.10.1 and Compose 5.8.1 detected. Compose config validated and Python pins resolved for Linux x86-64. Built both local ey-project images and ran the stack, including migrations, health checks and browser acceptance. Hosted CI not executed.|
 
 ## Stress cases
 
@@ -46,3 +46,9 @@ Latest SQLite test process timings for the first conflicting plate and corrected
 Early issues fixed included PyAV 19 API incompatibility, Windows database cleanup, invalid PDF header handling, browser version mismatch, isolated login credentials and an ambiguous Playwright locator. Remaining risks include real audio, Indic PDF shaping, browser permission states, large file workloads, offline conflict handling across multiple devices, actual customer costs, repeat visits and security hardening. See guide chapters 11–14.
 
 Targets only: >95% extraction and missing recall, >90% contradiction F1, all material fields referenced, 60% preparation time reduction, median simple response below 3 seconds and AI below ₹5/task. No field-trial targets are certified.
+
+## Docker verification on 18 December 2026
+
+Separate ey-project-qa Compose project using PostgreSQL 16, synthetic data and independent volumes. Alembic upgrade completed and alembic check detected no remaining operations. An isolated backend image run with networking disabled and read-only model and fixture mounts passed 19 tests in 6.31 s. Playwright against the running Compose frontend passed in 9.5 s, including an offline reload, queued site ID, English WAV, OCR conflict and retake, work order, approval and admin screens.
+
+The API denied unauthenticated task access and worker user-management access. It returned one site capture, both plate versions, all seven originals, a two-page accepted PDF and JSON. Processing times in this single visit were 1287.36 ms for the synthetic English clip, 710.85 and 363.66 ms for the two plates and 13.76 ms for the PDF. After compose down and up without deleting volumes, the same checks passed again. QA services were stopped. This run does not change the Indic speech limitations above.

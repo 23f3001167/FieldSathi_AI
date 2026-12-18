@@ -29,7 +29,7 @@ docker compose up --build -d
 docker compose ps
 ```
 
-Separate PostgreSQL storage starts with its own seed. Docker runtime verification is pending. See [developer guide](MY_COMPLETE_PROJECT_GUIDE.md), [presentation steps](DEMO_SCRIPT.md), [test evidence](TEST_RESULTS.md) and [status](PROJECT_PROGRESS.md).
+Separate PostgreSQL storage starts with its own seed. Docker Desktop verified on 18 December 2026. The Compose project is ey-project. Its local image tags are ey-project:backend (also used by migrate) and ey-project:frontend. Stop the stack before running the native test script to free port 8110. See [developer guide](MY_COMPLETE_PROJECT_GUIDE.md), [presentation steps](DEMO_SCRIPT.md), [test evidence](TEST_RESULTS.md) and [status](PROJECT_PROGRESS.md).
 
 ## Implementation
 Next.js, TypeScript and IndexedDB → same-origin proxy → FastAPI, SQLAlchemy, SQLite or PostgreSQL. LangGraph checks evidence against declarative pack rules. RapidOCR and faster-whisper run locally on CPU. ReportLab exports an event-linked dossier. No paid APIs. No engineering evaluations or certifications.
