@@ -17,3 +17,5 @@ Implemented - Docker-first Makefile with init, build, up, down, logs, migration,
 Tested - make command mappings validated through their underlying PowerShell and Docker commands; Compose configuration valid, images rebuilt, services healthy, Alembic check clean and 19/19 backend tests passed inside Docker.
 Implemented - refreshed the frontend visual system with an elegant system font stack, warm neutral surfaces, restrained terracotta accent, accessible focus states, calmer cards and responsive spacing. Removed the repeated navy landing treatment and decorative blur effect.
 Tested - frontend lint, TypeScript check and production build passed. Docker frontend image rebuilt and the live login screen verified at localhost:3000.
+Implemented - reviewed Fulcrum, ArcGIS Field Maps and Linear as external UI references. Applied their field-first capture, operational status and restrained workspace hierarchy patterns to FieldSathi without copying branding.
+Tested - Docker frontend rebuilt with healthy service status; browser verification confirmed the updated login experience at localhost:3000. Unauthenticated API 401 responses are expected before sign-in.

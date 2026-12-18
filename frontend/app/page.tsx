@@ -450,14 +450,14 @@ export default function Home() {
     );
   return (
     <>
-      <header>
-        <strong>
+      <header className="app-header">
+        <strong className="brand">
           FieldSathi <em>AI</em>
         </strong>
-        <span>
+        <span className="user-meta">
           {user.organization} / {user.name}
         </span>
-        <span>
+        <span className={"status-pill " + (offline ? "is-offline" : "is-online")}>
           {offline ? "Offline" : "Online"} • {queue.length} pending
         </span>
         <button
@@ -475,8 +475,8 @@ export default function Home() {
           <LogOut size={16} /> Sign out
         </button>
       </header>
-      <main>
-        <nav>
+      <main className="app-main">
+        <nav className="app-nav">
           {[
             "Visits",
             ...(!worker ? ["Operations", "Business"] : []),
@@ -562,7 +562,7 @@ export default function Home() {
         ))}
         {tab === "Visits" && !task && (
           <>
-            <h1>{worker ? "Your assignments" : "Review queue"}</h1>
+            <h1 className="page-title">{worker ? "Your assignments" : "Review queue"}</h1>
             <p>
               Documentation readiness only. Always refer technical decisions to
               a qualified person.
@@ -579,7 +579,7 @@ export default function Home() {
                   b.conflicts.length - a.conflicts.length,
               )
               .map((t) => (
-                <article key={t.id} className="row">
+                <article key={t.id} className="row visit-row">
                   <section>
                     <small>
                       {t.status} / {t.conflicts.length} conflicting fields
