@@ -1,8 +1,14 @@
+param([switch]$Docker)
 $ErrorActionPreference='Stop'
 Set-Location "$PSScriptRoot\.."
 if (!(Test-Path .env)){
  function New-LocalKey { $buf=New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($buf); [BitConverter]::ToString($buf).Replace('-','') }
  @("APP_SECRET=$(New-LocalKey)","DEMO_PASSWORD=$(New-LocalKey)","POSTGRES_PASSWORD=$(New-LocalKey)","DEMO=true") | Set-Content -Encoding Ascii .env
+}
+if ($Docker) {
+ New-Item -ItemType Directory -Force -Path var, var/models | Out-Null
+ Write-Host 'Docker initialization complete: .env and var directories are ready.'
+ exit 0
 }
 if (!(Test-Path .venv)){uv venv --python 3.12}
 uv pip install -r backend/requirements.txt

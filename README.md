@@ -1,37 +1,110 @@
 # FieldSathi AI
-**Speak. Capture. Verify. Report.** Team Synergyy • EY Techathon 7.0 • PS 2
 
-Local prototype for collecting and reviewing field evidence. The single solar survey is synthetic, not an EY task pack. An active pack supplies the checklist. A voice note, image and work order can disagree. Even two matches cannot override the third source. Uploaded originals and past decisions remain available to assigned reviewers.
+**Speak. Capture. Verify. Report.** Team Synergyy - EY Techathon 7.0 - PS 2
 
-## Windows quick start
-In PowerShell, from this repository, use uv, Python 3.12 and Node 24. The existing checkout has a configured .env and local models. On a fresh checkout:
+FieldSathi AI is a local, Docker-supported prototype for collecting, validating and reviewing field evidence. Workers can capture a voice note, photograph and work-order details offline. The EvidenceGraph compares those sources, flags contradictions and keeps original evidence and review decisions available to supervisors. The included solar survey is synthetic because no official EY task pack was supplied.
+
+## Fastest start: Docker + Make
+
+Requirements: Docker Desktop with the Linux engine running, GNU Make, and Git. From the repository root:
+
+```powershell
+make init
+make up
+```
+
+`make init` creates a private `.env` and required local directories. `make up` builds both application images, runs PostgreSQL migrations and starts the complete `ey-project` Compose stack. Open:
+
+- Frontend: http://127.0.0.1:3000
+- API and Swagger: http://127.0.0.1:8110/docs
+- API health: http://127.0.0.1:8110/api/v1/health
+
+Demo account names are `worker`, `supervisor` and `admin`. The generated `DEMO_PASSWORD` is in `.env`; never commit or share that file. The Docker images are `ey-project:backend` and `ey-project:frontend`.
+
+## Make command reference
+
+| Command | Purpose |
+| --- | --- |
+| `make help` | List the main supported commands |
+| `make init` | Create `.env`, `var` and `var/models` for Docker |
+| `make config` | Validate Compose without starting containers |
+| `make pull` | Pull the PostgreSQL base image |
+| `make build` | Build backend and frontend images |
+| `make up` | Build, migrate and start the full stack |
+| `make down` | Stop containers and keep database volumes |
+| `make restart` | Stop, rebuild and start the stack |
+| `make ps` | Show service status |
+| `make logs` | Follow the last 100 lines of all logs |
+| `make shell` | Open a shell in the backend container |
+| `make migrate` | Run Alembic migrations |
+| `make seed` | Seed demo users and the demo assignment |
+| `make test` | Run native and Docker backend checks |
+| `make test-native` | Run Ruff, pytest, frontend checks and Playwright |
+| `make test-docker` | Run backend tests in the built image |
+| `make doctor` | Check local tools, migrations and Compose |
+| `make native-backend` | Start FastAPI without Docker |
+| `make native-frontend` | Start Next.js without Docker |
+| `make archive` | Archive the current Git HEAD into `var/` |
+| `make reset` | Stop containers and delete volumes; destructive |
+
+On Windows, install GNU Make through Git for Windows, Chocolatey or WSL. Every Make target has a direct Docker or PowerShell equivalent, so the project can also be operated without Make.
+
+## Docker architecture
+
+Compose starts four services in dependency order:
+
+1. `postgres` - PostgreSQL 16 data store with a health check.
+2. `migrate` - applies Alembic migrations and optionally seeds demo data.
+3. `backend` - FastAPI, SQLAlchemy, LangGraph, OCR, speech extraction and report generation on port 8110.
+4. `frontend` - Next.js production server on port 3000, proxying API requests to the backend.
+
+Named volumes preserve PostgreSQL data (`pg`) and uploaded originals (`originals`) across `make down` and container recreation. `make reset` removes these volumes and should only be used when a fresh database is required.
+
+## Native development alternative
+
+Docker is the supported default. For native development, use PowerShell and Python 3.12, uv and Node 24:
 
 ```powershell
 .\scripts\setup.ps1
 .\scripts\models.ps1
+.\scripts\start.ps1       # backend, terminal 1
+.\scripts\start.ps1 web   # frontend, terminal 2
 ```
 
-Run these in separate terminals, both at the project root.
+Native setup uses SQLite by default. Do not run native and Docker services simultaneously because both use ports 8110 and 3000.
+
+## Testing and quality checks
 
 ```powershell
-.\scripts\start.ps1
-.\scripts\start.ps1 web
+make config
+make test
 ```
 
-Open http://127.0.0.1:3000 and http://127.0.0.1:8110/docs. For offline demonstrations use a production build (guide chapter 13). Account names are worker, supervisor and admin. Open the local .env privately in an editor for DEMO_PASSWORD. The random shared password is only for this development seed. Do not share .env or use real personal data. Changing it after seeding does not update account hashes.
+The native suite covers Ruff, backend authentication and workflow tests, frontend lint/type/build checks and Playwright. Docker tests run the backend suite inside the built image. See [TEST_RESULTS.md](TEST_RESULTS.md) for recorded results and [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md) for implementation status.
 
-## Compose alternative
-Stop native services first. With Docker Desktop running and the same .env and var/models prepared:
+## Application capabilities
 
-```powershell
-docker compose config --quiet
-docker compose up --build -d
-docker compose ps
-```
+- Worker, supervisor and administrator role-based workflows.
+- Organisation-level access control and assignment scoping.
+- Declarative task packs with EvidenceGraph contradiction detection.
+- Local OCR, speech-to-text, image quality and duplicate checks.
+- Mandatory correction and supervisor clarification for uncertain evidence.
+- Offline IndexedDB capture, full reload and duplicate-safe synchronization.
+- PDF and JSON evidence dossiers with linked original files.
+- Operational analytics and a local financial simulator.
+- Docker Compose deployment with PostgreSQL and persistent volumes.
 
-Separate PostgreSQL storage starts with its own seed. Docker Desktop verified on 18 December 2026. The Compose project is ey-project. Its local image tags are ey-project:backend (also used by migrate) and ey-project:frontend. Stop the stack before running the native test script to free port 8110. See [developer guide](MY_COMPLETE_PROJECT_GUIDE.md), [presentation steps](DEMO_SCRIPT.md), [test evidence](TEST_RESULTS.md) and [status](PROJECT_PROGRESS.md).
+The prototype uses local CPU inference and no paid AI APIs. Speech accuracy is limited for Indian-language and mixed-language samples, so manual confirmation remains mandatory. It is not hardened for public hosting and does not provide engineering certification.
 
-## Implementation
-Next.js, TypeScript and IndexedDB → same-origin proxy → FastAPI, SQLAlchemy, SQLite or PostgreSQL. LangGraph checks evidence against declarative pack rules. RapidOCR and faster-whisper run locally on CPU. ReportLab exports an event-linked dossier. No paid APIs. No engineering evaluations or certifications.
+## Repository guide
 
-Start with data/synthetic_samples and one fresh visit. Speech accuracy is limited, especially for Indian languages. Manual correction is essential. The prototype uses synchronous inference, local files and opt-in unencrypted offline storage. It is not hardened for public hosting.
+- [DEMO_SCRIPT.md](DEMO_SCRIPT.md) - presentation walkthrough.
+- [MY_COMPLETE_PROJECT_GUIDE.md](MY_COMPLETE_PROJECT_GUIDE.md) - architecture and implementation guide.
+- [TEST_RESULTS.md](TEST_RESULTS.md) - test evidence and limitations.
+- [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md) - implemented, tested and planned work.
+- [taskpacks/schema.json](taskpacks/schema.json) - task-pack contract.
+- [data/synthetic_samples](data/synthetic_samples) - explicitly synthetic test evidence.
+
+## Security and data notes
+
+`.env`, databases, caches, model weights and generated runtime data are ignored by Git. Use synthetic data for demonstrations. Before any real deployment, replace demo authentication, use HTTPS, encrypt offline storage, configure secure cookies, add production secrets management and complete a security review.

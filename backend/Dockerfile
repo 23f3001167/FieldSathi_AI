@@ -8,6 +8,7 @@ WORKDIR /srv
 COPY --from=build /install /usr/local
 COPY backend backend
 COPY taskpacks taskpacks
+COPY data data
 COPY alembic.ini .
 RUN mkdir -p var/models && chown -R field:field var
 USER field

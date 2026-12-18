@@ -4,6 +4,8 @@
 !alembic.ini
 !taskpacks/
 !taskpacks/**
+!data/
+!data/**
 **/__pycache__
 **/.env*
 **/.ruff_cache
