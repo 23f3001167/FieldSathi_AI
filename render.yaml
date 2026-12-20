@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: fieldsathi-api
+    runtime: docker
+    plan: free
+    branch: main
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: fieldsathi-db
+          property: connectionString
+      - key: APP_SECRET
+        generateValue: true
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: DEMO
+        value: "true"
+      - key: MODEL
+        value: "tiny"
+      - key: DEVICE
+        value: "cpu"
+      - key: COMPUTE
+        value: "int8"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: LOCAL_HOURLY_INR
+        value: "0"
+
+databases:
+  - name: fieldsathi-db
+    plan: free
+    databaseName: field
+    user: field

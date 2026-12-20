@@ -19,3 +19,5 @@ Implemented - refreshed the frontend visual system with an elegant system font s
 Tested - frontend lint, TypeScript check and production build passed. Docker frontend image rebuilt and the live login screen verified at localhost:3000.
 Implemented - reviewed Fulcrum, ArcGIS Field Maps and Linear as external UI references. Applied their field-first capture, operational status and restrained workspace hierarchy patterns to FieldSathi without copying branding.
 Tested - Docker frontend rebuilt with healthy service status; browser verification confirmed the updated login experience at localhost:3000. Unauthenticated API 401 responses are expected before sign-in.
+Implemented - added Render Blueprint deployment for a Docker FastAPI service and managed PostgreSQL, with generated application secret, private demo password, automatic migrations and synthetic demo seed on startup. README now documents the Render-to-Vercel connection.
+In Progress - hosted deployment pending Render service creation and Vercel frontend configuration. Docker Desktop was offline during this deployment preparation turn, so the modified backend image needs a later local runtime smoke test.

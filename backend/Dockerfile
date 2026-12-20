@@ -12,4 +12,4 @@ COPY data data
 COPY alembic.ini .
 RUN mkdir -p var/models && chown -R field:field var
 USER field
-CMD ["python","-m","uvicorn","backend.app.main:app","--host","0.0.0.0","--port","8110","--no-access-log"]
+CMD ["sh","-ec","alembic upgrade head && if [ \"$$DEMO\" = true ]; then python -m backend.app.seed; fi && exec python -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8110 --no-access-log"]

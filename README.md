@@ -21,6 +21,12 @@ make up
 
 Demo account names are `worker`, `supervisor` and `admin`. The generated `DEMO_PASSWORD` is in `.env`; never commit or share that file. The Docker images are `ey-project:backend` and `ey-project:frontend`.
 
+## Hosted deployment
+
+`render.yaml` defines the hosted FastAPI backend and managed PostgreSQL database for Render. The backend Docker image runs Alembic migrations and seeds the synthetic demo account on startup. Set `DEMO_PASSWORD` as a private Render environment value during Blueprint creation; do not put it in Git.
+
+For Vercel, import the `frontend` directory as the project root and set `API_INTERNAL` to the HTTPS URL of the Render backend, for example `https://fieldsathi-api.onrender.com`. The frontend rewrite uses that value for `/api/v1/*`. Deploy the backend first so Vercel has a live API target.
+
 ## Make command reference
 
 | Command | Purpose |
