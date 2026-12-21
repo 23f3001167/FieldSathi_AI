@@ -4,7 +4,31 @@
 
 FieldSathi AI is a local, Docker-supported prototype for collecting, validating and reviewing field evidence. Workers can capture a voice note, photograph and work-order details offline. The EvidenceGraph compares those sources, flags contradictions and keeps original evidence and review decisions available to supervisors. The included solar survey is synthetic because no official EY task pack was supplied.
 
-## Fastest start: Docker + Make
+## Native rehearsal ? 20 December 2026
+
+**Hold finale sign-off.** Review [test results](TEST_RESULTS.md), [runbook](GRAND_FINALE_RUNBOOK.md), [traceability](REQUIREMENTS_TRACEABILITY.md), [AI results](AI_EVALUATION_REPORT.md), [security](SECURITY_AUDIT.md) and [performance](PERFORMANCE_REPORT.md) first. These dated records supersede earlier prototype notes. Synthetic demos cannot establish real Indian-language performance. No organizer pack was supplied. Docker configuration passed but runtime was unavailable.
+
+For a fresh demo copy with no real database configured, use Python 3.12, uv, Node 24 and PowerShell. Run .\scripts\setup.ps1 once, then .\scripts\models.ps1 if Tiny is absent. Prepare Chromium before testing. The existing checkout already has local models. On a prepared checkout run the following from the root. Tests use private temporary data. Keep ISOLATED_TEST_DB unset.
+
+~~~powershell
+.\scripts\doctor.ps1 -Native
+.\scripts\test.ps1
+~~~
+
+Start the application from the root in separate PowerShell windows after the build. The standalone frontend and native backend were tested together on temporary data using ports 3188 and 8110.
+
+~~~powershell
+.\scripts\start.ps1
+~~~
+
+~~~powershell
+Set-Location frontend
+node start-local.mjs 3000
+~~~
+
+Open http://127.0.0.1:3000 and check http://127.0.0.1:8110/api/v1/health. See the runbook for account preparation and the pending Docker route. Do not run both stacks on the same ports.
+
+## Docker and Make ? requires running engine
 
 Requirements: Docker Desktop with the Linux engine running, GNU Make, and Git. From the repository root:
 
@@ -25,7 +49,13 @@ Demo account names are `worker`, `supervisor` and `admin`. The generated `DEMO_P
 
 `render.yaml` defines the hosted FastAPI backend and managed PostgreSQL database for Render. The backend Docker image runs Alembic migrations and seeds the synthetic demo account on startup. Set `DEMO_PASSWORD` as a private Render environment value during Blueprint creation; do not put it in Git.
 
-For Vercel, import the `frontend` directory as the project root and set `API_INTERNAL` to the HTTPS URL of the Render backend, for example `https://fieldsathi-api.onrender.com`. The frontend rewrite uses that value for `/api/v1/*`. Deploy the backend first so Vercel has a live API target.
+Current deployed services:
+
+- Frontend: https://field-sathi-ai.vercel.app
+- Backend: https://fieldsathi-api-u9pe.onrender.com
+- Backend health: https://fieldsathi-api-u9pe.onrender.com/api/v1/health
+
+The Vercel frontend uses the Render backend through `API_INTERNAL`; the frontend rewrite forwards `/api/v1/*` to that backend. The frontend opened successfully during the deployment check. Render was present as deployed, but its health endpoint timed out during the check, consistent with a sleeping free instance; wake it and retry the health URL if the first request is slow.
 
 ## Make command reference
 
