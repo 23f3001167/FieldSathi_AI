@@ -21,3 +21,13 @@ Implemented - reviewed Fulcrum, ArcGIS Field Maps and Linear as external UI refe
 Tested - Docker frontend rebuilt with healthy service status; browser verification confirmed the updated login experience at localhost:3000. Unauthenticated API 401 responses are expected before sign-in.
 Implemented - added Render Blueprint deployment for a Docker FastAPI service and managed PostgreSQL, with generated application secret, private demo password, automatic migrations and synthetic demo seed on startup. README now documents the Render-to-Vercel connection.
 In Progress - hosted deployment pending Render service creation and Vercel frontend configuration. Docker Desktop was offline during this deployment preparation turn, so the modified backend image needs a later local runtime smoke test.
+
+## Grand Finale directive audit - 20 December 2026
+
+Implemented and evidenced: real local OCR and Faster-Whisper processing, LangGraph routing, PostgreSQL-backed tenant and role scoping, immutable evidence/event history, contradiction holds, supervisor review actions, PDF/JSON reports, IndexedDB offline queueing, duplicate-safe sync IDs, Docker health checks, and live Render/Vercel endpoints.
+
+Measured limitations: Indic and mixed-language speech accuracy is not reliable on the synthetic benchmark; no consented field recordings or customer pilot exist; the included solar task pack is synthetic and not the official EY pack; the current deployment uses a free Render service and may sleep; login and hosted representative workflow remain pending because the private demo password is not available in this audit session.
+
+Not yet production-complete: external object storage, background job queue, Redis/Celery workload isolation, multi-device conflict testing, formal security review, backup/restore exercise, real-device offline testing, real multilingual benchmark, TTS coverage, and enterprise operational monitoring.
+
+No hardcoded extraction or random confidence behavior was found in the audited source. These gaps remain documented rather than being represented as completed capabilities.

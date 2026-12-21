@@ -1,5 +1,6 @@
 .venv/
 .env
+passwords/
 *.db*
 __pycache__/
 .*cache/

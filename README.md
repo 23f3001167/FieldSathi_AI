@@ -55,7 +55,7 @@ Current deployed services:
 - Backend: https://fieldsathi-api-u9pe.onrender.com
 - Backend health: https://fieldsathi-api-u9pe.onrender.com/api/v1/health
 
-The Vercel frontend uses the Render backend through `API_INTERNAL`; the frontend rewrite forwards `/api/v1/*` to that backend. The frontend opened successfully during the deployment check. Render was present as deployed, but its health endpoint timed out during the check, consistent with a sleeping free instance; wake it and retry the health URL if the first request is slow.
+For Vercel, import the `frontend` directory as the project root and set `API_INTERNAL` to `https://fieldsathi-api-u9pe.onrender.com`. The frontend rewrite forwards `/api/v1/*` to that backend. The frontend opened successfully during the deployment check. Render was present as deployed, but its health endpoint timed out during the check, consistent with a sleeping free instance; wake it and retry the health URL if the first request is slow.
 
 ## Make command reference
 
